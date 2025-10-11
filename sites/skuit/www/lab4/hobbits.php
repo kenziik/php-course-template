@@ -14,20 +14,30 @@ $SuppliesSize = rand(2, 5);
 shuffle($allSupplies);
 $supplyRandom = array_slice($allSupplies, 0, $SuppliesSize);
 $partyEvents = [
-    "array_rand($names) решил испечь пирог перед выходом",
-    "array_rand($names) не смог найти свой плащь, пришлось искать всем вместе.",
-    "array_rand($names) потерял карту и пришлось искать ее по всему дому.",
-    "array_rand($names) помогсобрать лишний мешок орехов, и это задержало выход.",
-    "array_rand($names) наоборот всех поторопил, и сборы пошли быстрее!"
+    "{name} решил испечь пирог перед выходом",
+    "{name} не смог найти свой плащ, пришлось искать всем вместе.",
+    "{name} потерял карту и пришлось искать ее по всему дому.",
+    "{name} помог собрать лишний мешок орехов, и это задержало выход.",
+    "{name} наоборот всех поторопил, и сборы пошли быстрее!"
 ];
-$events = rand(1,3);
+$eventsCount = rand(1, 3);
+shuffle($party);
+$selectedHobbits = array_slice($party, 0, $eventsCount);
 shuffle($partyEvents);
-$eventsRandom = array_slice($partyEvents, 0, $events);
-$delayDays = count(($supplyRandom)+($eventsRandom));
+$events = array_slice($partyEvents, 0, $eventsCount);
+$eventsRandom = [];
+foreach ($events as $eventTemplate) {
+    $name = $selectedHobbits[array_rand($selectedHobbits)];
+    $event = str_replace('{name}', $name, $eventTemplate);
+    $eventsRandom[] = $event;
+}
+$delayDays = count($supplyRandom) + count($eventsRandom);
+$nazgulDays = 5;
 
 
 
 ?>
+
 
 <div class = 'block'>
     В поход отправятся <?= $countParty?> хоббитов: <?= $names?><br>
@@ -43,9 +53,11 @@ $delayDays = count(($supplyRandom)+($eventsRandom));
 
 <div class = 'block'>
     Собрали припасы: <br>
-    <?foreach ($supplyRandom as $supply) {
+    <?
+    foreach ($supplyRandom as $supply) {
         echo("- $supply <br>");
-    }?>
+    }
+        ?>
 </div>
 
 <div class = 'block'>
