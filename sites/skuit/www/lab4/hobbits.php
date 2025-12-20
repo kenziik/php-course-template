@@ -66,3 +66,19 @@ $nazgulDays = 5;
         echo("- $event <br>");
     }?>
 </div>
+
+<div class = 'block'>
+    Столько дней собирались хоббиты: <?= $delayDays?><br>
+</div>
+
+<div class = 'block'>
+<?
+if ($delayDays < $nazgulDays) {
+    echo "✨ Хоббиты успели выйти в путь раньше назгулов!";
+} elseif ($delayDays == $nazgulDays) {
+    echo "✨ Хоббиты успели от назгулов в самый последний момент.";
+} else {
+    $lateness = $delayDays - $nazgulDays;
+    echo "⚔️ Назгулы настигли хоббитов! Хоббиты слишком долго собирались и опаздали на $lateness дней.";
+    }?>
+</div>
