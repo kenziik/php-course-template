@@ -116,8 +116,14 @@ $goodsRandom[] = ['name' => "Горелка", 'price' => 560];
 $goodsRandom[] = ['name' => "Походный рюкзак", 'price' => 5300];
 
 $randomGoods = [];
-$randomCount = 50;
-$keys = array_keys($goodsRandom);
+$randomCount = rand(40,50);
+for ($i = 0; $i < $randomCount; $i++) {
+     $randomIndex = array_rand($products);
+       $goodsRandom[] = [
+        'name' => $products[$randomIndex],
+        'price' => $prices[$randomIndex]
+    ];
+}
 ?>
 
 <div class="product-list">
@@ -177,4 +183,42 @@ for ($i = 0; $i < $randomCount; $i++) {
         <div class="product-price"><?= $item['price'] ?> Р</div>
     </div>
 <?php endforeach; ?>
+</div>
+    <h2>8. Фильтрация товаров по цене</h2>
+    
+    <div class="category">
+        <h3>Товары дороже 100 рублей:</h3>
+        <?php foreach ($goodsRandom as $item): ?>
+            <?php if ($item['price'] > 100): ?>
+                <div class="product-card">
+                    <div class="product-name"><?= $item['name'] ?></div>
+                    <div class="product-price"><?= $item['price'] ?> Р</div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
+    
+    <div class="category">
+        <h3>Товары дороже 1000 рублей:</h3>
+        <?php foreach ($goodsRandom as $item): ?>
+            <?php if ($item['price'] > 1000): ?>
+                <div class="product-card">
+                    <div class="product-name"><?= $item['name'] ?></div>
+                    <div class="product-price"><?= $item['price'] ?> Р</div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
+    
+    <div class="category">
+        <h3>Товары от 100 до 1000 рублей (100 < цена < 1000):</h3>
+        <?php foreach ($goodsRandom as $item): ?>
+            <?php if ($item['price'] > 100 && $item['price'] < 1000): ?>
+                <div class="product-card">
+                    <div class="product-name"><?= $item['name'] ?></div>
+                    <div class="product-price"><?= $item['price'] ?> Р</div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
 </div>
